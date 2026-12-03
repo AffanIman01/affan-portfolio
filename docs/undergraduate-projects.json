@@ -20,7 +20,9 @@
     ],
     "verificationLabel": "Reported results",
     "verification": "Under the tested conditions, maximum roll reduced from approximately 35° to 10°, and settling time from 15.85 s to 4.10 s. These figures are reported in my resume; original test plots are not yet displayed here.",
-    "imageLabel": "ORIGINAL PROJECT PHOTO"
+    "imageLabel": "ORIGINAL PROJECT PHOTO",
+    "document": "https://canva.link/wf5wjadv0aajc72",
+    "documentLabel": "View FYP presentation on Canva"
   },
   {
     "id": "undergrad-embedded",
