@@ -102,8 +102,43 @@
   const additionalMedia = document.createElement('div'); additionalMedia.className = 'ic-viewer-additional-media'; additionalMedia.hidden = true; dialog.querySelector('.ic-viewer-visual').append(additionalMedia);
   document.body.append(dialog);
 
+  // The animated SKILL card and its walkthrough share one project entry.
+  const workflow = root.id === 'ic-gallery' && projects.find(p => p.id === 'skill' && p.poster);
+  const workflowCard = workflow && cardFor(workflow.id);
+  const workflowToggle = workflowCard && workflowCard.querySelector('.sw-toggle');
+  const viewerLayout = dialog.querySelector('.ic-viewer-layout');
+  let demo = null;
+  let animateCard = motionEnabled() && !navigator.connection?.saveData;
+  function syncWorkflowCard() {
+    if (!workflowToggle) return;
+    const img = workflowCard.querySelector('.ic-panel-backdrop');
+    const playing = animateCard && selectedId === workflow.id && !dialog.open && onScreen && !document.hidden;
+    const url = playing ? workflow.image : workflow.poster;
+    if (img.getAttribute('src') !== url) img.src = url;
+    workflowToggle.hidden = false;
+    workflowToggle.textContent = animateCard ? 'Stop GIF' : 'Play GIF';
+    workflowToggle.setAttribute('aria-label', animateCard ? 'Stop SKILL animation' : 'Play SKILL animation');
+  }
+  if (workflowToggle) {
+    workflowToggle.addEventListener('click', event => {
+      event.stopPropagation();
+      takeOver();
+      animateCard = !animateCard;
+      syncWorkflowCard();
+    });
+    const respectMotion = () => {
+      animateCard = motionEnabled() && !navigator.connection?.saveData;
+      if (!animateCard) demo?.querySelector('video')?.pause();
+      syncWorkflowCard();
+    };
+    motion.addEventListener('change', respectMotion);
+    window.addEventListener('portfolio-motion', respectMotion);
+    navigator.connection?.addEventListener('change', respectMotion);
+  }
+
   function clearAutoplay() { clearTimeout(timer); timer = null; }
   function updateAutoplay() {
+    syncWorkflowCard();
     window.PortfolioAutoplay.remember(root.id || 'ic-gallery', manuallyPaused);
     clearAutoplay();
     const count = visible().length;
@@ -114,7 +149,8 @@
     playButton.innerHTML = !enabled ? '<span aria-hidden="true">−</span> Auto off' : manuallyPaused ? '<span aria-hidden="true">▷</span> Play' : '<span aria-hidden="true">Ⅱ</span> Pause';
     playButton.setAttribute('aria-label', !enabled ? 'Automatic showcase disabled while motion is off' : manuallyPaused ? 'Play automatic project showcase' : 'Pause automatic project showcase');
     if (window.PortfolioAutoplay.canRun(root) && enabled && !manuallyPaused && !hovering && onScreen && !root.closest('[hidden]') && !document.hidden && !focusBlocks && !dialog.open && count > 1) {
-      timer = setTimeout(() => advance(1, false), 5000);
+      const duration = workflow && selectedId === workflow.id && animateCard ? 15000 : 5000;
+      timer = setTimeout(() => advance(1, false), duration);
     }
   }
   function takeOver() { manuallyPaused = true; updateAutoplay(); }
@@ -279,6 +315,17 @@
     if (!item) return;
     if (newSession) viewerProjects = visible().slice();
     currentId = id;
+    const isDemo = item === workflow && !!customElements.get('skill-workflow');
+    dialog.toggleAttribute('data-workflow', isDemo);
+    if (isDemo && !demo) {
+      demo = document.createElement('skill-workflow');
+      viewerLayout.append(demo);
+    }
+    if (isDemo) {
+      demo.reset('watch');
+      demo.querySelector('video').currentTime = 0;
+    }
+    else demo?.querySelector('video')?.pause();
     takeOver();
     select(id);
     dialog.querySelector('h2').textContent = item.title;
@@ -295,7 +342,7 @@
     image.style.height = '';
     zoomSurface.style.width = '100%';
     zoomSurface.style.height = '';
-    image.src = item.poster && !motionEnabled() ? item.poster : item.image;
+    image.src = isDemo || (item.poster && !motionEnabled()) ? item.poster : item.image;
     image.alt = item.imageAlt || (original ? 'Project layout for ' + item.title
       : 'Illustrative preview for ' + item.title + '; replace with approved project layout');
     dialog.querySelector('.ic-viewer-caption').textContent = item.imageNote;
@@ -321,6 +368,10 @@
     dialog.querySelector('.ic-prev').disabled = index <= 0;
     dialog.querySelector('.ic-next').disabled = index >= viewerProjects.length - 1;
     if (!dialog.open) dialog.showModal();
+    if (isDemo) {
+      viewerLayout.scrollTop = 0;
+      demo.playPreview();
+    } else if (demo) viewerLayout.scrollTop = 0;
     setZoom(1);
     dialog.scrollTop = 0;
     scheduleFit();
@@ -328,6 +379,7 @@
   }
   function updateAnimatedOriginal() {
     const item = projects.find(project => project.id === currentId);
+    if (dialog.hasAttribute('data-workflow')) return;
     if (item?.poster) { const target = motionEnabled() ? item.image : item.poster; if (viewerImage.getAttribute('src') !== target) viewerImage.src = target; }
   }
   window.addEventListener('portfolio-motion', updateAnimatedOriginal);
@@ -338,10 +390,18 @@
   }
   dialog.querySelector('.ic-viewer-close').onclick = () => dialog.close();
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', updateAutoplay);
+  dialog.addEventListener('close', () => {
+    demo?.querySelector('video')?.pause();
+    if (workflow && location.hash === '#skill-workflow') history.replaceState(null, '', '#ic-gallery');
+    updateAutoplay();
+  });
   dialog.querySelector('.ic-prev').onclick = () => move(-1);
   dialog.querySelector('.ic-next').onclick = () => move(1);
   dialog.addEventListener('keydown', event => {
+    if (dialog.hasAttribute('data-workflow') && !event.target.closest('.ic-viewer-foot')) {
+      if (!event.target.closest('video')) demo.handleKey(event);
+      return;
+    }
     if (event.target.closest('.ic-viewer-stage')) return;
     if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
     if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
@@ -366,6 +426,17 @@
   window.PortfolioAutoplay.watch(updateAutoplay);
   root.querySelector('.ic-results').textContent = resultCount(projects.length);
   select(selectedId);
+  if (workflow) {
+    function openWorkflow() {
+      if (location.hash !== '#skill-workflow' || dialog.open) return;
+      if (root.hidden) document.querySelector('.island-nav [data-filter="ic"]')?.click();
+      root.querySelector('[data-ic-filter="automation"]').click();
+      root.scrollIntoView({block:'start', behavior:'instant'});
+      show(workflow.id, true);
+    }
+    window.addEventListener('hashchange', openWorkflow);
+    openWorkflow();
+  }
   }
 
   document.querySelectorAll('#ic-gallery, .ic-gallery[data-projects]').forEach((root, index) => {

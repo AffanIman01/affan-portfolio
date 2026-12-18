@@ -113,20 +113,23 @@
     "id": "skill",
     "title": "SKILL workflow tools",
     "category": "automation",
-    "categoryName": "SKILL Automation",
+    "categoryName": "Cadence Virtuoso",
     "node": "SKILL",
-    "image": "samples/automation.svg",
-    "subtitle": "Small tools for repeatable layout tasks.",
-    "purpose": "Utilities for common layout actions and repeated editing steps.",
-    "contribution": "Bindkeys.il, Crossrule.il, CreateLabelsFromInts.il, and ChangeMetalLayer.il.",
+    "image": "gallery/skill-workflow.gif",
+    "subtitle": "Label instances, place cross rulers and change metal layers with bindkeys.",
+    "purpose": "Automate repeated layout edits in Cadence Virtuoso.",
+    "contribution": "My SKILL utilities attach names to selected instances, draw four rulers from one point and copy or move metal shapes between adjacent layers.",
     "decisions": [
-      "Keep repeated operations consistent",
-      "Make commands quick to access",
-      "Review tool results inside the layout workflow"
+      "Shift + 8 labels selected instances.",
+      "V picks the cross ruler origin. Shift + D clears measurements.",
+      "Ctrl + ↑ or ↓ copies metal. Shift + ↑ or ↓ moves it."
     ],
-    "verification": "An original script demonstration is pending. The before/after preview is illustrative.",
-    "imageNote": "Illustrative workflow comparison. Original script-output screenshots to be added.",
-    "tools": "Cadence SKILL · Virtuoso"
+    "verification": "Review label placement, vias and connectivity in Virtuoso. Run DRC and LVS after geometry changes.",
+    "imageNote": "Illustrative animation using sample geometry. No live Virtuoso session is running.",
+    "tools": "Interactive simulation",
+    "poster": "gallery/skill-workflow.png",
+    "imageAlt": "Animated example of instance labelling, cross rulers and metal-layer changes.",
+    "imageLabel": "2D WORKFLOW DEMO"
   },
   {
     "id": "training",

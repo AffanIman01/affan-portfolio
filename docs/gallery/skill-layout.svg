@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="432" viewBox="0 0 720 432">
+  <title>Four matched example instances on a layout grid</title>
+  <defs>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="12" height="12">
+      <circle cx="6" cy="6" r=".85" fill="#253d50"/>
+    </pattern>
+    <pattern id="metal" patternUnits="userSpaceOnUse" width="7" height="7">
+      <path d="M-1 1L1-1M0 7L7 0M6 8L8 6" stroke="#3a9dff" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="active" patternUnits="userSpaceOnUse" width="6" height="6">
+      <path d="M0 0L6 6" stroke="#45bc7b" stroke-width="1.1"/>
+    </pattern>
+    <pattern id="cuts" patternUnits="userSpaceOnUse" x="0" y="0" width="12" height="12">
+      <path fill="#0c2232" stroke="#88d5fa" d="M2 2H10V10H2Z"/>
+      <path d="M2 2L10 10M2 10L10 2" stroke="#54acdc" stroke-width=".8"/>
+    </pattern>
+    <g id="finger">
+      <rect x="0" y="5" width="12" height="118" stroke="#ff6478" fill="#67203d"/>
+      <path d="M4 7V121M8 7V121" stroke="#ce3653" stroke-width=".75"/>
+      <rect x="17" y="21" width="18" height="86" fill="#102c44" stroke="#6eaeec"/>
+      <rect x="20" y="24" width="12" height="80" fill="url(#cuts)"/>
+    </g>
+    <g id="device">
+      <rect width="248" height="128" fill="#101b2b" stroke="#995ebe" stroke-width="1.2"/>
+      <rect x="5" y="10" width="238" height="108" stroke="#66925d" fill="none" stroke-dasharray="4 3"/>
+      <rect x="10" y="22" width="228" height="84" stroke="#76e994" fill="#154137"/>
+      <rect x="10" y="22" width="228" height="84" fill="url(#active)"/>
+      <rect x="12" y="24" width="12" height="80" fill="url(#cuts)"/>
+      <use xlink:href="#finger" x="28"/><use xlink:href="#finger" x="68"/><use xlink:href="#finger" x="108"/>
+      <use xlink:href="#finger" x="148"/><use xlink:href="#finger" x="188"/>
+      <path d="M13 34H235V49H13ZM13 79H235V94H13Z" fill="#0b3765" stroke="#6ac2ff"/>
+      <path d="M13 34H235V49H13ZM13 79H235V94H13Z" fill="url(#metal)"/>
+      <path d="M28 5H200V15H28ZM28 113H200V123H28Z" fill="#5b2247" stroke="#fb5881"/>
+      <path d="M235 18V110M230 18V110" stroke="#e5ac53" stroke-width="2"/>
+    </g>
+    <g id="rail">
+      <rect width="612" height="16" fill="#0c2e55" stroke="#529ee2"/>
+      <rect width="612" height="16" fill="url(#metal)"/>
+      <path d="M42 2H110V14H42ZM502 2H570V14H502Z" fill="url(#cuts)"/>
+    </g>
+    <g id="edge">
+      <path d="M0 42V390H36V42Z" fill="#272044" stroke="#ad72d9"/>
+      <rect x="7" y="48" width="22" height="336" fill="url(#cuts)"/>
+      <path d="M-6 32V400H42V32Z" fill="none" stroke="#458e76"/>
+    </g>
+  </defs>
+  <rect width="720" height="432" fill="#060d17"/>
+  <rect width="720" height="432" fill="url(#grid)"/>
+  <rect x="12" y="12" width="696" height="408" rx="2" stroke="#31516a" stroke-dasharray="6 5" fill="none"/>
+  <g fill="#1c306d" stroke="#738ffa">
+    <path d="M110 36H126V104H110ZM276 36H292V104H276ZM428 36H444V104H428ZM594 36H610V104H594Z"/>
+    <path d="M110 328H126V396H110ZM276 328H292V396H276ZM428 328H444V396H428ZM594 328H610V396H594Z"/>
+    <path d="M170 178H186V254H170ZM534 178H550V254H534Z" opacity=".7"/>
+  </g>
+  <use xlink:href="#rail" x="54" y="25"/><use xlink:href="#rail" x="54" y="391"/>
+  <use xlink:href="#edge" x="28"/><use xlink:href="#edge" x="656"/>
+  <path d="M344 52H376V380H344Z" fill="#28203f" stroke="#8751ad"/>
+  <path d="M351 52V380M361 52V380M369 52V380" stroke="#c386df" stroke-width="2"/>
+  <path d="M80 208H640V224H80Z" fill="#113050" stroke="#4182bd"/>
+  <rect x="80" y="208" width="560" height="16" fill="url(#metal)"/>
+  <use xlink:href="#device" x="82" y="62"/>
+  <use xlink:href="#device" transform="translate(638 62) scale(-1 1)"/>
+  <use xlink:href="#device" transform="translate(82 370) scale(1 -1)"/>
+  <use xlink:href="#device" transform="translate(638 370) scale(-1 -1)"/>
+</svg>
