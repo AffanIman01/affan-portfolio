@@ -116,3 +116,37 @@ skill-workflow button[aria-pressed="true"]{background:#322c28;border-color:#906b
   #ic-gallery [data-ic-id="skill"].is-active .ic-panel-open{left:12px;bottom:20px;min-height:44px}
   #ic-gallery [data-ic-id="skill"].is-active .ic-panel-details{padding-bottom:72px}
 }
+
+/* In the automation filter the walkthrough has the full row to itself. */
+#ic-gallery .ic-accordion-track[data-count="1"] + .ic-showcase-controls{display:none}
+#ic-gallery [data-count="1"] [data-ic-id="skill"].is-active{border:1px solid #304053;border-radius:16px;flex-basis:100%;max-width:none}
+@media(min-width:801px){
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active{
+    --inset:clamp(24px,3.25vw,56px);display:grid;grid-template-columns:57% minmax(0,1fr);
+    grid-template-rows:1fr auto 1fr;height:auto;min-height:320px;align-items:center;
+  }
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-backdrop{
+    grid-area:1/1/4/2;max-height:none;width:100%;height:auto;border-right:1px solid #304053;
+  }
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-heading{grid-area:1/2;align-self:end}
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-toggle{
+    display:flex;flex-direction:column-reverse;align-items:flex-start;gap:13px;padding:24px var(--inset) 12px;
+  }
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-category{font-size:12px;margin:0;text-transform:uppercase;letter-spacing:.09em}
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-title{font-size:clamp(26px,2.6vw,40px);line-height:1.15}
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-details{display:contents}
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-details p{
+    grid-area:2/2;max-width:400px;margin:0 var(--inset) 24px;line-height:1.65;font-size:clamp(14px,1.25vw,17px);
+  }
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active :is(.ic-panel-open,.sw-toggle:not([hidden])){
+    grid-area:3/2;position:static;align-self:start;justify-self:start;min-height:46px;font-size:14px;
+    margin:0 0 24px var(--inset);padding:0 18px;justify-content:center;
+  }
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-open{width:150px;gap:14px}
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .sw-toggle:not([hidden]){margin-left:calc(var(--inset) + 162px)}
+}
+@media(max-width:800px){
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active{height:auto;min-height:0}
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-backdrop{height:auto;max-height:none}
+  #ic-gallery [data-count="1"] [data-ic-id="skill"].is-active .ic-panel-details{padding-bottom:76px}
+}
