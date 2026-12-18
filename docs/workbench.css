@@ -1,0 +1,43 @@
+#academic-projects .academic-project[hidden]{display:none}
+#academic-projects .academic-project{
+  background:#121d29;
+  border-color:#324456;
+  border-radius:16px;
+  box-shadow:0 10px 25px #050b111f;
+}
+#academic-projects .academic-project:hover{border-color:#7990a6}
+#academic-projects .bench-motion{
+  position:relative;
+  flex:none;
+  margin:-25px -25px 18px;
+  overflow:hidden;
+  background:#0b1622;
+  border-bottom:1px solid #304050;
+}
+.bench-motion canvas{display:block;width:100%;height:auto;aspect-ratio:600/276}
+.bench-motion button{
+  position:absolute;right:6px;top:6px;display:grid;place-items:center;
+  height:44px;width:44px;padding:0;border:none;border-radius:50%;
+  background:transparent;color:#e7f2fd;cursor:pointer;
+}
+.bench-motion button::before{
+  content:"";position:absolute;inset:5px;background:#0c1726df;
+  border:1px solid #59728b;border-radius:50%;
+}
+.bench-motion button:hover::before{border-color:#efb77d;background:#253445}
+.bench-motion button:focus-visible{outline:2px solid #f4c68c;outline-offset:0}
+.bench-motion button svg{position:relative;pointer-events:none;width:16px;height:16px}
+#academic-projects .academic-card-top{margin-bottom:12px;color:#efbb88}
+#academic-projects .academic-card-top>svg{width:23px;height:23px}
+#academic-projects .academic-card-top>span:not(.academic-project-number){font-size:10px}
+#academic-projects .academic-project-number{color:#99aec0}
+#academic-projects .academic-project h4{font-weight:700;text-wrap:balance}
+#academic-projects .academic-project-tags li{color:#c6d6e5;border-color:#36485b}
+#academic-projects .work-secondary{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;color:#efbf93;line-height:1.5;font-size:13px;text-underline-offset:4px}
+#academic-projects .academic-project-summary{font-size:14px;line-height:1.65}
+@media(max-width:760px){
+  #academic-projects .bench-motion{margin:-22px -20px 16px}
+  #academic-projects .academic-project h4{font-size:21px}
+  .bench-motion button{right:0;top:0}
+}
+@media(prefers-reduced-motion:reduce){#academic-projects .academic-project:hover{transform:none}}
