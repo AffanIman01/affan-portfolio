@@ -5,7 +5,7 @@
     "category": "analog",
     "categoryName": "Analog Layout",
     "node": "28 nm",
-    "image": "gallery/bandgap-layout.png?v=grayscale",
+    "image": "gallery/bandgap-reference-28nm.png?v=colour",
     "subtitle": "Matching, symmetry, and careful routing.",
     "purpose": "Analog layout work around a bandgap reference and its associated amplifier.",
     "contribution": "Device placement, matching considerations, routing, and physical verification during custom-layout training.",
@@ -15,11 +15,11 @@
       "Guard rings, symmetry, and sensitive-net routing"
     ],
     "verification": "Completed with DRC-clean and LVS-matched results during Vchip training, with iterative layout optimisation. The verification excerpt in Experience does not identify an individual block.",
-    "imageNote": "Grayscale preview of my Vchip bandgap reference layout. Geometry and text are retained for the project overview.",
+    "imageNote": "Zoom in to inspect the device arrays, guard rings and routing.",
     "tools": "Cadence Virtuoso · Calibre",
     "imageKind": "original",
-    "imageAlt": "Grayscale bandgap reference layout from Vchip training",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW"
+    "imageAlt": "28 nm bandgap reference layout from Vchip training",
+    "imageLabel": "ORIGINAL LAYOUT"
   },
   {
     "id": "bandgap-opamp-28nm",
@@ -27,7 +27,7 @@
     "category": "analog",
     "categoryName": "Analog Layout",
     "node": "28 nm",
-    "image": "gallery/bandgap-opamp-28nm.svg",
+    "image": "gallery/bandgap-opamp-28nm.svg?v=colour",
     "subtitle": "Amplifier block for a second bandgap design.",
     "purpose": "Operational-amplifier layout for the bandgap reference feedback circuit.",
     "contribution": "Custom analog layout completed during Vchip training, shown in the supplied layout image.",
@@ -37,11 +37,11 @@
       "Power, ground and block connectivity"
     ],
     "verification": "Original layout supplied. Block-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout. Geometry is preserved; zoom to inspect the complete design.",
+    "imageNote": "Zoom in to inspect the op-amp placement and signal routing.",
     "tools": "Cadence Virtuoso · Calibre",
     "imageKind": "original",
-    "imageAlt": "Grayscale bandgap op-amp layout in 28 nm",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW"
+    "imageAlt": "28 nm op-amp layout for the bandgap reference",
+    "imageLabel": "ORIGINAL LAYOUT"
   },
   {
     "id": "bandgap-top-28nm",
@@ -49,7 +49,7 @@
     "category": "analog",
     "categoryName": "Analog Layout",
     "node": "28 nm",
-    "image": "gallery/bandgap-top-28nm.svg",
+    "image": "gallery/bandgap-top-28nm.svg?v=colour",
     "subtitle": "Larger bandgap design with its op-amp block.",
     "purpose": "Top-level layout of a second, larger bandgap reference design, including its operational-amplifier block.",
     "contribution": "Custom analog layout completed during Vchip training, shown in the supplied layout image.",
@@ -59,11 +59,11 @@
       "Power, ground and block connectivity"
     ],
     "verification": "Original layout supplied. Block-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout. Geometry is preserved; zoom to inspect the complete design.",
+    "imageNote": "Zoom in to see how the op-amp connects to the rest of the bandgap reference.",
     "tools": "Cadence Virtuoso · Calibre",
     "imageKind": "original",
-    "imageAlt": "Grayscale top-level bandgap layout in 28 nm",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW"
+    "imageAlt": "Top-level 28 nm bandgap layout with the op-amp block",
+    "imageLabel": "ORIGINAL LAYOUT"
   },
   {
     "id": "ldo",
@@ -71,7 +71,7 @@
     "category": "analog",
     "categoryName": "Analog Layout",
     "node": "28 nm",
-    "image": "gallery/ldo-layout.png?v=grayscale",
+    "image": "gallery/ldo-layout.png?v=colour",
     "subtitle": "Completed LDO layout in 28 nm planar technology.",
     "purpose": "Layout and floorplanning work for an LDO and its connection to a bandgap reference.",
     "contribution": "Completed LDO floorplanning, device placement, matching, and interconnect routing during Vchip custom-layout training.",
@@ -81,11 +81,11 @@
       "Hierarchy and integration with the reference block"
     ],
     "verification": "Completed with DRC-clean and LVS-matched results during Vchip training, with iterative layout optimisation. The verification excerpt in Experience does not identify an individual block.",
-    "imageNote": "Grayscale preview of my Vchip ldo layout layout. Geometry and text are retained for the project overview.",
+    "imageNote": "Zoom in to inspect the placement and routing of the power devices.",
     "tools": "Cadence Virtuoso · Calibre",
     "imageKind": "original",
-    "imageAlt": "Grayscale ldo layout layout from Vchip training",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW"
+    "imageAlt": "28 nm LDO layout from Vchip training",
+    "imageLabel": "ORIGINAL LAYOUT"
   },
   {
     "id": "bandgap-ldo-top",
@@ -93,9 +93,9 @@
     "category": "analog",
     "categoryName": "Analog Layout",
     "node": "28 nm",
-    "image": "gallery/bandgap-ldo-top-layout.png?v=grayscale",
+    "image": "gallery/bandgap-ldo-top-layout.png?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale top-level bandgap–ldo layout from Vchip training",
+    "imageAlt": "Top-level 28 nm layout of the bandgap reference and LDO",
     "subtitle": "Completed integration of the reference and regulator.",
     "purpose": "Top-level integration of a bandgap reference and LDO in one analog layout.",
     "contribution": "Completed the top-level bandgap–LDO layout, integrating the reference and regulator blocks with inter-block routing.",
@@ -105,9 +105,9 @@
       "Power and ground connectivity across the integrated layout"
     ],
     "verification": "Completed with DRC-clean and LVS-matched results during Vchip training, with iterative layout optimisation. The verification excerpt in Experience does not identify an individual block.",
-    "imageNote": "Grayscale preview of my Vchip top-level bandgap–ldo layout. Geometry and text are retained for the project overview.",
+    "imageNote": "Zoom in to trace the connections between the bandgap reference and the LDO.",
     "tools": "Cadence Virtuoso · Calibre",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW"
+    "imageLabel": "ORIGINAL LAYOUT"
   },
   {
     "id": "skill",
@@ -216,10 +216,10 @@
     "category": "standard40-storage",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/mx2_x2r-40nm.svg",
+    "image": "gallery/mx2_x2r-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale 2-to-1 multiplexer · MX2_X2R standard-cell layout in 40 nm",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "2-to-1 multiplexer · MX2_X2R standard-cell layout in 40 nm",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Selects one of two inputs and sends it to the output.",
     "purpose": "A 2-to-1 multiplexer selects between data inputs A and B using the select input S0, then sends the selected value to output Y. It is a combinational circuit: it selects data without storing it.",
     "contribution": "Custom standard-cell layout shown in the original project screenshot.",
@@ -229,7 +229,7 @@
       "Power and ground rail connectivity"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original screenshot. Geometry and labels are preserved; zoom to inspect the complete layout.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -238,10 +238,10 @@
     "category": "standard40-storage",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/latq1_x1r-40nm.svg",
+    "image": "gallery/latq1_x1r-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale D latch · LATQ1_X1R standard-cell layout in 40 nm",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "D latch · LATQ1_X1R standard-cell layout in 40 nm",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Follows the input while enabled, then holds the last value.",
     "purpose": "A D latch stores one bit. While gate/enable G is active, output Q follows data input D. When G becomes inactive, Q holds the last value. This makes the latch level-sensitive.",
     "contribution": "Custom standard-cell layout shown in the original project screenshot.",
@@ -251,7 +251,7 @@
       "Power and ground rail connectivity"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original screenshot. Geometry and labels are preserved; zoom to inspect the complete layout.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -260,10 +260,10 @@
     "category": "standard40-storage",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/dffq_x1r-40nm-updated.svg",
+    "image": "gallery/dffq_x1r-40nm-updated.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale D flip-flop · DFFQ_X1R standard-cell layout in 40 nm",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "D flip-flop · DFFQ_X1R standard-cell layout in 40 nm",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Captures one bit on a clock edge and holds it between edges.",
     "purpose": "A D flip-flop stores one bit by sampling data input D at the active edge of clock CK. Output Q holds that value until the next active clock edge. Unlike a latch, it is edge-triggered; flip-flops are used in registers and synchronous logic.",
     "contribution": "Custom standard-cell layout shown in the original project screenshot.",
@@ -273,7 +273,7 @@
       "Power and ground rail connectivity"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original screenshot. Geometry and labels are preserved; zoom to inspect the complete layout.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -282,10 +282,10 @@
     "category": "standard40",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/invx1-40nm.svg",
+    "image": "gallery/invx1-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale 40 nm inverter layout, INVX1_9TC50HVT",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "40 nm inverter layout, INVX1_9TC50HVT",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Outputs the opposite logic level to its input.",
     "purpose": "An inverter implements NOT logic: a low input produces a high output, and a high input produces a low output.",
     "contribution": "Custom layout of INVX1_9TC50HVT in 40 nm technology during Vchip training.",
@@ -295,7 +295,7 @@
       "Power and ground rail connectivity"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout screenshot. The full geometry and labels are preserved; use zoom to inspect the details.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -304,10 +304,10 @@
     "category": "standard40",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/invx8-40nm.svg",
+    "image": "gallery/invx8-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale 40 nm 8-finger inverter layout, INVX8_9TC50HVT",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "40 nm 8-finger inverter layout, INVX8_9TC50HVT",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Inversion implemented with an eight-finger layout.",
     "purpose": "This inverter also implements NOT logic. Its eight-finger layout divides the transistor width into parallel fingers, with attention to shared connections and routing.",
     "contribution": "Custom layout of INVX8_9TC50HVT in 40 nm technology during Vchip training.",
@@ -317,7 +317,7 @@
       "Power rails and routing access"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout screenshot. The full geometry and labels are preserved; use zoom to inspect the details.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -326,10 +326,10 @@
     "category": "standard40",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/orx1-40nm.svg",
+    "image": "gallery/orx1-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale 40 nm or gate layout, ORX1_9TC50HVT",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "40 nm OR gate layout, ORX1_9TC50HVT",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Outputs high when at least one input is high.",
     "purpose": "An OR gate produces a high output when either input is high, including when both are high. Its output is low only when both inputs are low.",
     "contribution": "Custom layout of ORX1_9TC50HVT in 40 nm technology during Vchip training.",
@@ -339,7 +339,7 @@
       "Power and ground rail connectivity"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout screenshot. The full geometry and labels are preserved; use zoom to inspect the details.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -348,10 +348,10 @@
     "category": "standard40",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/norx1-40nm.svg",
+    "image": "gallery/norx1-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale 40 nm nor gate layout, NORX1_9TC50HVT",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "40 nm NOR gate layout, NORX1_9TC50HVT",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Outputs high only when both inputs are low.",
     "purpose": "A NOR gate is an OR function followed by inversion. Its output is high only when both inputs are low; any high input makes the output low.",
     "contribution": "Custom layout of NORX1_9TC50HVT in 40 nm technology during Vchip training.",
@@ -361,7 +361,7 @@
       "Power and ground rail connectivity"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout screenshot. The full geometry and labels are preserved; use zoom to inspect the details.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -370,10 +370,10 @@
     "category": "standard40",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/andx1-40nm.svg",
+    "image": "gallery/andx1-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale 40 nm and gate layout, ANDX1_9TC50HVT",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "40 nm AND gate layout, ANDX1_9TC50HVT",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Outputs high only when both inputs are high.",
     "purpose": "An AND gate produces a high output only when both inputs are high. If either input is low, the output is low.",
     "contribution": "Custom layout of ANDX1_9TC50HVT in 40 nm technology during Vchip training.",
@@ -383,7 +383,7 @@
       "Power and ground rail connectivity"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout screenshot. The full geometry and labels are preserved; use zoom to inspect the details.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -392,10 +392,10 @@
     "category": "standard40",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/half-adder-40nm.svg",
+    "image": "gallery/half-adder-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale 40 nm half adder layout, ADDHCINX1_9TC50HVT",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "40 nm half adder layout, ADDHCINX1_9TC50HVT",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Two one-bit inputs, with sum and carry outputs.",
     "purpose": "A half adder is a combinational circuit that adds two one-bit binary inputs and produces sum and carry outputs.",
     "contribution": "Custom layout of ADDHCINX1_9TC50HVT in 40 nm technology during Vchip training.",
@@ -405,7 +405,7 @@
       "Power and ground rail connectivity"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout screenshot. The full geometry and labels are preserved; use zoom to inspect the details.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   },
   {
@@ -414,10 +414,10 @@
     "category": "standard40",
     "categoryName": "Standard Cells",
     "node": "40 nm",
-    "image": "gallery/full-adder-40nm.svg",
+    "image": "gallery/full-adder-40nm.svg?v=colour",
     "imageKind": "original",
-    "imageAlt": "Grayscale 40 nm full adder layout, ADDFCINX1_9TC50HVT",
-    "imageLabel": "GRAYSCALE LAYOUT PREVIEW",
+    "imageAlt": "40 nm full adder layout, ADDFCINX1_9TC50HVT",
+    "imageLabel": "ORIGINAL LAYOUT",
     "subtitle": "Binary addition with a carry input, sum, and carry output.",
     "purpose": "A full adder is a combinational circuit that adds two one-bit binary inputs and a carry input, producing sum and carry outputs.",
     "contribution": "Custom layout of ADDFCINX1_9TC50HVT in 40 nm technology during Vchip training.",
@@ -427,7 +427,7 @@
       "Power rails, signal connectivity, and pin access"
     ],
     "verification": "Original layout supplied. Cell-specific verification reports are not displayed here.",
-    "imageNote": "Grayscale presentation of the original layout screenshot. The full geometry and labels are preserved; use zoom to inspect the details.",
+    "imageNote": "Zoom in to inspect the routing, contacts and pin labels.",
     "tools": "Cadence Virtuoso · Calibre"
   }
 ]
